@@ -61,9 +61,9 @@ With three files:
 
 ## Set it up once
 
-I did this on Windows 11 with OBS 33.0.3, Source Record 0.5.0 and an NVIDIA graphics card. Names may differ a little in other versions.
+I did this on Windows 11 with OBS 33.0.3, Source Record 0.5.0 and an NVIDIA graphics card. Names may differ a little in other versions. On a Mac? See [On a Mac](#on-a-mac).
 
-Already have an OBS setup you care about? Close OBS and run this in PowerShell first. It puts a copy of your settings on the Desktop.
+Already have an OBS setup you care about? On Windows, close OBS and run this in PowerShell first. It puts a copy of your settings on the Desktop.
 
 ```powershell
 Copy-Item "$env:APPDATA\obs-studio" "$([Environment]::GetFolderPath('Desktop'))\obs-studio-backup" -Recurse
@@ -201,7 +201,7 @@ It cut the edges off my slides, because a black slide background looks like blac
 
 ## Make the files smaller
 
-My 15-minute take:
+What it did to my files:
 
 | File | Recorded | After compressing |
 |---|---|---|
@@ -211,15 +211,15 @@ My 15-minute take:
 
 The face file ends up the biggest because a person never stops moving, while a slide sits still and needs almost no data.
 
-[FFmpeg](https://ffmpeg.org/) is free. These commands make a 1080p mp4 with no cropping.
+[FFmpeg](https://ffmpeg.org/) is free. These commands make a 1080p mp4 with no cropping. It is really quick with a graphics card and takes longer without one.
 
-With an NVIDIA graphics card (about 80 seconds for each of my 15-minute face and screen files):
+**With an NVIDIA graphics card (Windows):**
 
 ```powershell
 ffmpeg -i "input.mkv" -vf "scale=1920:1080" -c:v h264_nvenc -preset p6 -tune hq -rc vbr -cq 23 -b:v 0 -pix_fmt yuv420p -c:a copy -movflags +faststart "output.mp4"
 ```
 
-On any computer, without using the graphics card:
+**Without one (Windows or Mac, the same command):**
 
 ```powershell
 ffmpeg -i "input.mkv" -vf "scale=1920:1080" -c:v libx264 -preset fast -crf 22 -pix_fmt yuv420p -c:a copy -movflags +faststart "output.mp4"
@@ -228,6 +228,16 @@ ffmpeg -i "input.mkv" -vf "scale=1920:1080" -c:v libx264 -preset fast -crf 22 -p
 Both assume a normal widescreen (16:9) recording. A lower `-cq` or `-crf` number means better quality and a bigger file. I used the graphics card for the face and screen files and the second command for the combined one. Your sizes will depend on your slides, your camera and your settings.
 
 If you are going to edit, edit the original files and compress only the finished video. If your editor won't open mkv, use **File > Remux Recordings** in OBS. It makes an mp4 with no quality loss.
+
+## On a Mac
+
+The idea is the same: OBS and Source Record both have Mac versions. I have only done this on Windows, so treat these as pointers, not tested steps.
+
+- **Add-on:** download the macOS `.pkg` from the same [releases page](https://github.com/exeldro/obs-source-record/releases).
+- **Your screen:** the source is called **macOS Screen Capture**. It can capture a whole display or one window. macOS will ask you to allow screen recording, camera and mic for OBS.
+- **Video Encoder:** there is no NVENC. Pick the Apple hardware H.264 encoder if it is in the list, or x264.
+- **Backup:** the PowerShell command is for Windows. On a Mac, copy the folder `~/Library/Application Support/obs-studio`.
+- **Shrinking:** use the second FFmpeg command above. The NVIDIA one won't work.
 
 ## Credits
 
