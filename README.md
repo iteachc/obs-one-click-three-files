@@ -73,14 +73,48 @@ Close OBS. Download the Windows installer from the [Source Record releases page]
 
 ### 2. Make two scenes
 
-- **cam**: only your camera (and background removal, if you use it).
-- **recording**: your screen or slideshow window, the **cam** scene on top of it, and your mic. This is the main scene, the one you stay on while recording.
+A **scene** is an empty page. A **source** is a thing you put on that page: your camera, a window, your mic. At the bottom left of OBS there are two boxes, **Scenes** and **Sources**. Click a scene on the left, and Sources shows what is on it.
 
-To put one scene inside another: in Sources, click **+**, then **Scene**, then pick **cam**.
+You are going to build this:
+
+```text
+cam                     (scene 1: just you)
+└── your camera
+
+recording               (scene 2: the main one)
+├── cam                 (scene 1, placed on top)
+├── your screen         (behind you)
+└── your mic
+```
+
+**Scene 1: cam**
+
+1. Under **Scenes**, click **+**, type `cam`, and click OK.
+2. With **cam** selected, under **Sources**, click **+** and choose **Video Capture Device**.
+3. Click OK, pick your camera from the **Device** list, and click OK. You should see yourself.
+
+Want your background removed? Add that now, as a filter on the camera or on this scene.
+
+**Scene 2: recording**
+
+1. Under **Scenes**, click **+**, type `recording`, and click OK. The page is empty again. That is right.
+2. **Add your screen.** Under **Sources**, click **+** and choose one:
+   - **Window Capture** for one window, such as a slideshow. Start the slideshow first, then pick it from the **Window** list.
+   - **Display Capture** for everything on one monitor.
+3. **Add yourself.** Under **Sources**, click **+**, choose **Scene**, and pick **cam**. This puts your whole first scene inside this one.
+4. **Add your mic.** Under **Sources**, click **+**, choose **Audio Input Capture**, and pick your mic. Skip this if the Audio Mixer already shows your mic moving when you talk, or you will hear yourself twice.
+
+**Arrange it**
+
+- **Who is in front?** The source higher in the Sources list is in front. Drag **cam** above your screen. If you can't see yourself, this is usually why.
+- **Move and resize:** click yourself in the preview. A red box appears. Drag the middle to move it and a corner to resize it.
+- **Show or hide:** the eye icon next to each source.
+
+Stay on the **recording** scene from now on. What you see in the preview is your combined file.
 
 ### 3. Attach a recorder to your camera
 
-Right-click the **cam** scene, choose **Filters**, click **+** under Effect Filters, and pick **Source Record**. Name it `Face record`, then set:
+In the **Scenes** box, right-click **cam**, choose **Filters**, click **+** under Effect Filters, and pick **Source Record**. Name it `Face record`, then set:
 
 | Setting | Value |
 |---|---|
@@ -97,7 +131,7 @@ If the filter sits with others, such as background removal, keep it last in the 
 
 ### 4. Attach a recorder to your screen
 
-In the **recording** scene, right-click your screen or window source, choose **Filters**, and add Source Record again. Name it `Screen record`. Use the same settings, with the filename `screen_%CCYY-%MM-%DD_%hh-%mm-%ss`.
+Click the **recording** scene. In the **Sources** box, right-click your screen (the Window Capture or Display Capture), choose **Filters**, and add Source Record again. Name it `Screen record`. Use the same settings, with the filename `screen_%CCYY-%MM-%DD_%hh-%mm-%ss`.
 
 ### 5. Test for 30 seconds
 
