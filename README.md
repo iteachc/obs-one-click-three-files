@@ -123,7 +123,7 @@ In the **Scenes** box, right-click **cam**, choose **Filters**, click **+** unde
 | Filename Formatting | `face_%CCYY-%MM-%DD_%hh-%mm-%ss` |
 | Rec Format | `mkv` |
 | Different Audio | Ticked, **Track 1** (the same sound as the combined file) |
-| Scale | **Not ticked** (see the problems below) |
+| Scale | **Not ticked**. With it on, the extra files came out broken in testing. Shrink them afterwards instead |
 | Video Encoder | Your graphics card's, for example **Hardware (NVENC, H.264)** |
 | Rate Control and Bitrate | Constant, 6000 Kbps |
 
@@ -135,7 +135,7 @@ Click the **recording** scene. In the **Sources** box, right-click your screen (
 
 ### 5. Test for 30 seconds
 
-Record, talk, move around, change a slide, stop. Then **play all three files**. Check that each has a picture and sound. A file being there does not mean it is good: one of mine had perfect sound and a picture made of green and grey bands.
+Record, talk, move around, change a slide, stop. Then **play all three files**. Check that each has a picture and sound.
 
 ## Every time after that
 
@@ -143,28 +143,22 @@ Record, talk, move around, change a slide, stop. Then **play all three files**. 
 2. Press **Start Recording**.
 3. Press **Stop Recording**. Three files.
 
-## Problems I hit, so you don't have to
+## Pointers
 
-**The face file was coloured bands and the screen file never appeared.**
-I had ticked **Scale** in the filters to make the files 1080p. Unticking it in both fixed both. Make the files smaller afterwards instead.
+**Presenting from a tablet or a second screen?**
+If that screen shows Presenter View, don't capture it, or your notes end up in the video. Capture the slideshow window instead. You write on the tablet, and the video shows the clean slide with your writing on it.
 
-**No screen file.**
-Look at the source that has the filter. Mine was hidden in the scene, and it pointed at a monitor that was no longer plugged in. The filter has to be on the source you are really showing.
+**Two mics? Check which one OBS is recording.**
+I had two: one on the camera and one on the PC. Talk, and watch which meter moves in the OBS **Audio Mixer**. Keep the one you want and mute the other. If you use a noise removal app, check that it is cleaning that same mic.
 
-**The screen part was black.**
-A Window Capture follows one particular window, and mine was set to a window that was no longer open. If you switch to another deck, start its slideshow, click the source, and pick the new window from the list.
+**Check the level before the real take.**
+Your loudest moments should reach about -12 to -6 dB on the OBS meter, never 0. If the sound is too loud, turn it down at the mic or camera itself. The OBS slider can't repair sound that arrives distorted.
 
-**Presenting from a tablet or second screen.**
-If that screen shows Presenter View, do not capture it, or your notes end up in the video. Capture the slideshow window instead.
+**Switching to another deck?**
+A Window Capture follows one particular window. Start the new slideshow, click the source in OBS, and pick the new window from the list. If you can see your slide in the preview, you are fine.
 
-**The sound was distorted.**
-Turning down the OBS slider did not help, because the sound was already too loud when it left the camera. Turn it down at the camera or mic. Aim for your loudest moments at about -12 to -6 dB on the OBS meter, never 0.
-
-**Noise removal did nothing.**
-It was cleaning a different microphone from the one OBS was recording. Check that both point to the same mic, and leave only one mic unmuted in OBS, or your voice is doubled.
-
-**HandBrake cut the edges off my slides.**
-Slides with a black background look like black bars to its automatic crop. Set Cropping to **None** and check that the output says 1920x1080.
+**Shrinking the video in HandBrake? Watch the cropping.**
+It cut the edges off my slides, because a black slide background looks like black bars to it. I used FFmpeg instead, which doesn't crop unless you ask it to. The command is below.
 
 ## Make the files smaller
 
@@ -178,13 +172,21 @@ My 15-minute take:
 
 The face file ends up the biggest because a person never stops moving, while a slide sits still and needs almost no data.
 
-With [FFmpeg](https://ffmpeg.org/) installed, this makes a 1080p mp4 with no cropping:
+[FFmpeg](https://ffmpeg.org/) is free. These commands make a 1080p mp4 with no cropping.
+
+With an NVIDIA graphics card (about 80 seconds for each of my 15-minute face and screen files):
+
+```powershell
+ffmpeg -i "input.mkv" -vf "scale=1920:1080" -c:v h264_nvenc -preset p6 -tune hq -rc vbr -cq 23 -b:v 0 -pix_fmt yuv420p -c:a copy -movflags +faststart "output.mp4"
+```
+
+On any computer, without using the graphics card:
 
 ```powershell
 ffmpeg -i "input.mkv" -vf "scale=1920:1080" -c:v libx264 -preset fast -crf 22 -pix_fmt yuv420p -c:a copy -movflags +faststart "output.mp4"
 ```
 
-It assumes a normal widescreen (16:9) recording. A lower `-crf` number means better quality and a bigger file. Your sizes will depend on your slides, your camera and your settings.
+Both assume a normal widescreen (16:9) recording. A lower `-cq` or `-crf` number means better quality and a bigger file. I used the graphics card for the face and screen files and the second command for the combined one. Your sizes will depend on your slides, your camera and your settings.
 
 If you are going to edit, edit the original files and compress only the finished video. If your editor won't open mkv, use **File > Remux Recordings** in OBS. It makes an mp4 with no quality loss.
 
