@@ -2,6 +2,8 @@
 
 Press **Start Recording** once in OBS and get three videos of the same take:
 
+<img src="images/9-three-files.png" alt="Three recordings side by side: the combined file, the screen file and the face file" width="900">
+
 | File | What is in it | What it is for |
 |---|---|---|
 | **Combined** | Your screen with your face on top | Push it out as it is |
@@ -110,28 +112,65 @@ Want your background removed? Add that now, as a filter on the camera or on this
 - **Move and resize:** click yourself in the preview. A red box appears. Drag the middle to move it and a corner to resize it.
 - **Show or hide:** the eye icon next to each source.
 
+It should look like this, with your two scenes (1) and everything in the main scene (2). The pictures here use a drawn person and a fake slide in place of a camera and a screen.
+
+<img src="images/1-scenes.png" alt="OBS with the cam and recording scenes, and cam, My screen and My mic in Sources" width="900">
+
 Stay on the **recording** scene from now on. What you see in the preview is your combined file.
 
 ### 3. Attach a recorder to your camera
 
-In the **Scenes** box, right-click **cam**, choose **Filters**, click **+** under Effect Filters, and pick **Source Record**. Name it `Face record`, then set:
+**a.** In the **Scenes** box, right-click **cam** (1) and choose **Filters** (2).
 
-| Setting | Value |
-|---|---|
-| Record Mode | **Recording**. This is the key setting: it makes this recorder start and stop with the Record button |
-| Path | The folder your normal recordings go to |
-| Filename Formatting | `face_%CCYY-%MM-%DD_%hh-%mm-%ss` |
-| Rec Format | `mkv` |
-| Different Audio | Ticked, **Track 1** (the same sound as the combined file) |
-| Scale | **Not ticked**. With it on, the extra files came out broken in testing. Shrink them afterwards instead |
-| Video Encoder | Your graphics card's, for example **Hardware (NVENC, H.264)** |
-| Rate Control and Bitrate | Constant, 6000 Kbps |
+<img src="images/2-right-click-cam.png" alt="Right-click menu on the cam scene with Filters highlighted" width="480">
 
-If the filter sits with others, such as background removal, keep it last in the list.
+**b.** A window opens. Click **+** at the bottom left (1) and choose **Source Record** (2). Name it `Face record` and click OK. **The recorder is now attached to your camera.**
+
+<img src="images/3-add-source-record.png" alt="The plus button and the list of filters with Source Record highlighted" width="600">
+
+**c.** Tell it when to record. Open **Record Mode** and pick **Recording**. This is the key setting: the recorder now starts and stops with the Record button. If you leave it on None, you get no file.
+
+<img src="images/4-record-mode.png" alt="The Record Mode list with Recording highlighted" width="600">
+
+**d.** Check that Record Mode says Recording (1). Choose the folder your normal recordings go to (2). Type this filename (3), so you can tell the files apart:
+
+```text
+face_%CCYY-%MM-%DD_%hh-%mm-%ss
+```
+
+<img src="images/5-name-and-folder.png" alt="Record Mode, Path and Filename Formatting filled in for the face recorder" width="600">
+
+**e.** Scroll down in the same window:
+
+1. Tick **Different Audio** and pick **Track 1**. This gives the face file the same sound as the combined file.
+2. Leave **Scale** unticked. With it on, the extra files came out broken in testing. Shrink them afterwards instead.
+3. Pick your graphics card as the **Video Encoder**, for example **Hardware (NVENC, H.264)** for NVIDIA. Just below it, set the bitrate to 6000 Kbps.
+
+<img src="images/6-sound-and-encoder.png" alt="Different Audio set to Track 1, Scale unticked, and the NVENC video encoder" width="600">
+
+Click **Close**. If the list on the left has other filters, such as background removal, keep `Face record` last.
 
 ### 4. Attach a recorder to your screen
 
-Click the **recording** scene. In the **Sources** box, right-click your screen (the Window Capture or Display Capture), choose **Filters**, and add Source Record again. Name it `Screen record`. Use the same settings, with the filename `screen_%CCYY-%MM-%DD_%hh-%mm-%ss`.
+You don't have to fill all that in again. Copy the recorder and change its name.
+
+**a.** Right-click **cam** again and choose **Copy Filters**.
+
+**b.** Click the **recording** scene. In the **Sources** box, right-click your screen (1) and choose **Paste Filters** (2). **The second recorder is now attached to your screen.**
+
+<img src="images/7-paste-on-screen.png" alt="Right-click menu on My screen with Paste Filters highlighted" width="560">
+
+**c.** Right-click your screen again and choose **Filters**. Click the pasted recorder, press **F2**, and rename it `Screen record` (1). Then change the filename (2):
+
+```text
+screen_%CCYY-%MM-%DD_%hh-%mm-%ss
+```
+
+<img src="images/8-screen-recorder.png" alt="The recorder on My screen, renamed Screen record, with the screen filename" width="600">
+
+**Paste Filters** copies every filter on cam. If background removal came along too, select it here and click the bin icon, or it will try to remove parts of your slides.
+
+That's it. One recorder on your camera, one on your screen, and OBS's own for the combined file.
 
 ### 5. Test for 30 seconds
 
